@@ -18,6 +18,7 @@ bash build_deb.sh
 
 ```bash
 sudo apt install ./d1-follow-control_1.0.deb
+(2026.09之后的机器版本请安装d1-follow-control_2026.12.23.deb)
 ```
 
 ### 卸载
