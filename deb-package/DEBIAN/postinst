@@ -3,7 +3,20 @@
 
 set -e
 
-# Install Python dependencies from bundled wheels (no internet required)
+# Grant the robot user access to serial devices
+if id robot >/dev/null 2>&1; then
+    if ! getent group dialout >/dev/null; then
+        groupadd --system dialout
+    fi
+    usermod -a -G dialout robot
+    echo "Added robot to dialout group; log out and back in for it to take effect."
+else
+    echo "User robot does not exist; skipping serial permission setup."
+fi
+
+# Install Python dependencies from bundled wheels (no internet required).
+# ROS Humble cv_bridge/OpenCV are built against NumPy 1.x; the bundled
+# NumPy wheel also replaces incompatible NumPy 2.x installs in robot user-site.
 sudo -u robot pip3 install --user --no-index --find-links=/opt/d1-follow-control/wheels /opt/d1-follow-control/wheels/*.whl
 
 # Enable and start service

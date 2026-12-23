@@ -7,10 +7,9 @@ Wants=d1_d435i.service
 Type=simple
 User=robot
 Environment="ROS_DOMAIN_ID=42"
-Environment="ROS_LOCALHOST_ONLY=1"
 WorkingDirectory=/home/robot
 ExecStartPre=/bin/sleep 10
-ExecStart=/bin/bash -c "source /opt/ros/humble/setup.bash && source /opt/d1_ros2/local_setup.bash && source /opt/d1_ros2/namespace.sh && python3 /opt/d1-follow-control/d1_follow_d435i.py"
+ExecStart=/bin/bash -c "source /opt/d1_ros2/env.sh && python3 /opt/d1-follow-control/d1_follow_d435i.py"
 Restart=on-failure
 RestartSec=5
 
